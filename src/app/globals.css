@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette — Nocturnal Muse */
+  --color-base-dark: #0a0a0a;
+  --color-surface: #161211;
+  --color-bronze: #b88e63;
+  --color-rose: #e8a2af;
+  --color-heading: #f5f5f5;
+  --color-muted: #a1a1aa;
+
+  /* Typography */
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-inter);
+}
+
+@layer base {
+  html {
+    /* Lenis handles smooth scroll — disable native */
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #a1a1aa;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: none;
+  }
+
+  /* Remove cursor: none on touch devices */
+  @media (hover: none) {
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+@layer utilities {
+  /* Grain texture overlay for portrait / image containers */
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 300px 300px;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: overlay;
+  }
+
+  /* Input bronze underline style */
+  .input-bronze {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #b88e63;
+    border-radius: 0;
+    outline: none;
+    color: #f5f5f5;
+    padding: 0.5rem 0;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+
+  .input-bronze::placeholder {
+    color: #a1a1aa;
+  }
+
+  .input-bronze:focus {
+    border-bottom-color: #f5f5f5;
+  }
+}

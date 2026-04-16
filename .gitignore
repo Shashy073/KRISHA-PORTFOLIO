@@ -1,0 +1,37 @@
+# Node dependencies
+node_modules/
+
+# Next.js build output
+.next/
+.out/
+
+# Bun cache
+bun.lockb
+
+# Production build
+build/
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editor directories and files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# Misc
+dist/
+coverage/
