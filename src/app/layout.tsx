@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
 import CustomCursor from "@/components/ui/CustomCursor";
+import Navbar from "@/components/ui/Navbar";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -17,6 +18,13 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
 
 export const metadata: Metadata = {
   title: "Krisha Shah — Senior Graphic Designer",
@@ -43,6 +51,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-base-dark">
         <LenisProvider>
           <CustomCursor />
+          <Navbar />
           {children}
         </LenisProvider>
       </body>

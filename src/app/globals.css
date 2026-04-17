@@ -18,6 +18,7 @@
   html {
     /* Lenis handles smooth scroll — disable native */
     scroll-behavior: auto;
+    overflow-x: hidden;
   }
 
   body {
@@ -72,5 +73,29 @@
 
   .input-bronze:focus {
     border-bottom-color: #f5f5f5;
+  }
+
+  /* Skill tile: monochrome by default, brand colors on hover */
+  .skill-tile .skill-icon {
+    filter: grayscale(1) brightness(1.5) sepia(0.5);
+    transition:
+      filter 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  .skill-tile:hover .skill-icon {
+    filter: none;
+    transform: scale(1.06);
+  }
+
+  .skill-tile {
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .skill-tile:hover {
+    border-color: rgba(184, 142, 99, 0.28);
+    box-shadow: 0 8px 32px rgba(184, 142, 99, 0.08);
   }
 }

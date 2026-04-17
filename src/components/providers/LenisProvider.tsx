@@ -20,6 +20,22 @@ export default function LenisProvider({ children }: LenisProviderProps) {
     // Sync Lenis with GSAP ticker so ScrollTrigger gets accurate positions
     lenis.on("scroll", ScrollTrigger.update);
 
+    // Intercept all in-page anchor clicks and route through Lenis
+    const handleAnchor = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
+      if (!anchor) return;
+      const id = anchor.getAttribute("href");
+      if (!id) return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        lenis.scrollTo(target as HTMLElement, { offset: 0, duration: 1.4 });
+      }
+    };
+    document.addEventListener("click", handleAnchor);
+
     const raf = (time: number) => {
       lenis.raf(time * 1000);
     };
@@ -28,6 +44,7 @@ export default function LenisProvider({ children }: LenisProviderProps) {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      document.removeEventListener("click", handleAnchor);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
